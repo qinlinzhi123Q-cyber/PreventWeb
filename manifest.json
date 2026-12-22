@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "PreventWeb - 通用弹窗拦截器",
+  "version": "2.0.0",
+  "description": "拦截自动弹出窗口与常见跳转方式：window.open、target=_blank、程序化点击、showModalDialog、meta refresh、表单提交、location 跳转等，并兜底拦截已知弹窗域名。",
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": ["*://*.easyliao.com/*"],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "preventweb_rules",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    }
+  ]
+}
